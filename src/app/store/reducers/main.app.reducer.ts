@@ -15,6 +15,10 @@ export const mainAppReducer = createReducer<IMainAppState>(
         ...state,
         appLoading: false
     })),
+    on(AppActions.mainAppLoad, (state, _action): IMainAppState => ({
+        ...state,
+        appLoading: true
+    })),
     on(AppActions.mainAppLoadFail, (state, _action): IMainAppState => ({
         ...state,
         appLoading: true

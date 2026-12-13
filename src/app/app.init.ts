@@ -10,6 +10,7 @@ import { bootstrapAppNotificationFactory } from './bootstrap/notification';
 import { bootstrapBackButtonFactory } from './bootstrap/backButton';
 import { bootstrapDialogFactory } from './bootstrap/dialog';
 import { DialogService } from './shared/dialog/dialog.service';
+import { Store } from '@ngrx/store';
 
 export const APP_INIT = [
     {
@@ -29,7 +30,7 @@ export const APP_INIT = [
     {
         provide: APP_BOOTSTRAP_LISTENER,
         useFactory: bootstrapAppRouteFactory,
-        deps: [Router, ApplicationRef],
+        deps: [Router, ApplicationRef, Store],
         multi: true
     },
     {

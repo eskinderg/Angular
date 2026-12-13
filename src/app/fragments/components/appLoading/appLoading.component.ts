@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, inject } from '@angular/core';
-import { Store } from '@ngrx/store';
-import * as fromMainApp from 'src/app/store/reducers/main.app.reducer';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
+import { Observable, of } from 'rxjs';
 
 @Component({
     selector: 'app-loading',
     template: `
-        <div [class.show]="loading || (appLoading | async)" class="app-progress">
+        <div [class.show]="getLoading() | async" class="app-progress">
             <div class="app-loading"></div>
         </div>
     `,
@@ -15,35 +14,15 @@ import { AsyncPipe } from '@angular/common';
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AppLoadingComponent {
+    private _loading: Observable<boolean> = of(true);
     private cd = inject(ChangeDetectorRef);
 
-    mainAppStore = inject<Store<fromMainApp.IMainAppState>>(Store);
-    private _loading: boolean = true;
-
-    @Input()
-    public set loading(val: boolean) {
-        this._loading = val;
-        this.cd.detectChanges();
-    }
-
-    public get loading() {
+    public getLoading() {
         return this._loading;
     }
 
-    public setLoading(value: boolean) {
+    public setLoading(value: Observable<boolean>) {
         this._loading = value;
         this.cd.detectChanges();
     }
-
-    get appLoading() {
-        return this.mainAppStore.select(fromMainApp.getAppLoading);
-    }
-
-    // public get loading(): Observable<boolean> {
-    //     return combineLatest([of(this._loading), this.store.select(fromPreference.isLoading)]).pipe(
-    //         map(([loading, preferenceLoading]) => {
-    //             return loading || preferenceLoading;
-    //         })
-    //     );
-    // }
 }

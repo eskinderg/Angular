@@ -51,7 +51,9 @@ export class AuthEffect {
                         return from(
                             this.oauthService.fetchTokenUsingPasswordFlow(action.username, action.password)
                         ).pipe(
-                            mergeMap(() => of(AuthActions.loginWithUsernamePasswordSuccess())),
+                            mergeMap(() =>
+                                of(AppAction.mainAppLoad(), AuthActions.loginWithUsernamePasswordSuccess())
+                            ),
                             catchError((err) => of(AuthActions.loginEventFail({ payload: err })))
                         );
                     }),
