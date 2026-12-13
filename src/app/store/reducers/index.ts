@@ -11,8 +11,10 @@ import { INotificationState, notificationReducer } from './notification.reducer'
 import { IMovieState, movieReducer } from './movie.reducer';
 import { adminReducer, IAdminNotesState } from 'src/app/admin/store/reducers/admin.reducer';
 import { IServerState, serverReducer } from './server.time.reducer';
+import { IMainAppState, mainAppReducer } from './main.app.reducer';
 
 export interface IAppState {
+    app: IMainAppState;
     notes: INotesState;
     events: IEventsState; // append any more states here
     auth: IAuthState;
@@ -25,6 +27,7 @@ export interface IAppState {
 }
 
 export const appReducer: ActionReducerMap<IAppState> = {
+    app: mainAppReducer,
     notes: notesReducer, // append any additional reducers here
     events: eventsReducer,
     auth: authReducer,
@@ -44,6 +47,7 @@ export function logger(reducer: ActionReducer<IAppState>): ActionReducer<IAppSta
 
 export const metaReducers: MetaReducer<IAppState>[] = !environment.production ? [logger] : [];
 
+export * from './main.app.reducer';
 export * from './note.reducer';
 export * from './events.reducer';
 export * from './auth.reducer';

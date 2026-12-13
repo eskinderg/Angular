@@ -12,11 +12,15 @@
     display: none !important;
 }
 
+.show {
+    display: block !important;
+}
+
 /* Progress Bar */
 .app-progress {
+    display: none;
     position: relative;
     height: 4px;
-    display: block;
     width: 100%;
     background-color: var(--color1);
     border-radius: 2px;

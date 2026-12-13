@@ -27,21 +27,21 @@ export function bootstrapAppRouteFactory(
         router.events
             .pipe(filter((e: Event | RouterEvent): e is RouterEvent => e instanceof RouterEvent))
             .subscribe((routerEvent: RouterEvent) => {
-                _navigationInterceptor(routerEvent, appLoadingComponentRef.instance);
+                navigationInterceptor(routerEvent, appLoadingComponentRef.instance);
             });
     };
 }
 
-function _navigationInterceptor(event: RouterEvent, appLoadingComponent: AppLoadingComponent): void {
+function navigationInterceptor(event: RouterEvent, appLoadingComponent: AppLoadingComponent): void {
     switch (event.constructor) {
         case NavigationEnd:
-            appLoadingComponent.loading = false;
+            appLoadingComponent.setLoading(false);
             break;
 
         case NavigationError:
         case NavigationCancel:
         case NavigationStart:
-            appLoadingComponent.loading = true;
+            appLoadingComponent.setLoading(true);
             break;
 
         default:

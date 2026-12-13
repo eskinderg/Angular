@@ -10,6 +10,7 @@ import * as EventActions from '../actions/event.action';
 import * as NoteActions from '../actions/note.actions';
 import * as MovieActions from '../actions/movie.actions';
 import * as AdminAction from '../../admin/store/actions/admin.auth.action';
+import * as AppAction from '../actions/app.action';
 import { AuthPermission } from 'src/app/auth/auth.permission.service';
 import { passwordFlowAuthConfig } from 'src/app/auth/auth.config';
 import { Action } from '@ngrx/store';
@@ -29,11 +30,12 @@ export class AuthEffect {
         this.actions$.pipe(
             ofType(AuthActions.logIn),
             switchMap(() => {
-                let actions: Action[] = [];
+                let actions: Action[] = [AppAction.mainAppLoad()];
                 if (this.oauthService.hasValidAccessToken()) {
-                    actions = [...actions, AuthActions.loadProfile()];
+                    return of(...actions, AuthActions.loadProfile());
+                } else {
+                    return of(...actions, AppAction.mainAppLoadSuccess());
                 }
-                return of(...actions);
             })
         )
     );
@@ -135,7 +137,8 @@ export class AuthEffect {
                     NoteActions.syncServer(),
                     EventActions.fetchEvents(),
                     MovieActions.fetchWatchList(),
-                    MovieActions.fetchWatchedList()
+                    MovieActions.fetchWatchedList(),
+                    AppAction.mainAppLoadSuccess()
                 ];
 
                 if (this.authPermission.IsAdmin) {
